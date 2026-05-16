@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package c2_highground.v1;
+
+option go_package = "github.com/antondeulia/c2-platform/backend/gen/v1;v1";
+
+service RobotService {
+    rpc RegisterRobot(RegisterRobotRequest) returns (RegisterRobotResponse);
+    rpc SendTelemetry(SendTelemetryRequest) returns (SendTelemetryResponse);
+}
+
+// Registration
+message RegisterRobotRequest {
+    string id = 1;
+    string name = 2;
+}
+
+message RegisterRobotResponse {
+    RegisterRobotStatus status = 1;   
+    string message = 2;
+}
+
+// Telemetry
+message SendTelemetryRequest {
+    string robot_id = 1;
+    int64 timestamp_unix_ms = 2;
+    Pose2D pose = 3;
+    double battery_percent = 4;
+}
+
+message SendTelemetryResponse {
+    bool accepted = 1;
+    string message = 2;
+}
+
+// Custom messages
+message Pose2D {
+    double x = 1;
+    double y = 2;
+    double yaw = 3;
+    string frame_id = 4;
+}
+
+enum RegisterRobotStatus {
+    UNSPECIFIED = 0;
+    SUCCESS = 1;
+    FAILED = 2;
+}
