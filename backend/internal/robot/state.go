@@ -16,6 +16,15 @@ type RobotState struct {
 	Y               float64
 	Yaw             float64
 	FrameID         string
+
+	GeoPosition GeoPosition
+}
+
+type GeoPosition struct {
+	Latitude  float64
+	Longitude float64
+	Altitude  float64
+	valid     bool
 }
 
 func NewState() *State {

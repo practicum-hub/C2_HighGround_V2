@@ -12,9 +12,10 @@ import (
 func Run() error {
 	hub := ws.NewHub()
 
-	httpHandler := server.NewHTTPHandler(hub)
-
 	robotState := robot.NewState()
+	robotService := robot.NewService(hub, robotState)
+
+	httpHandler := server.NewHTTPHandler(hub, robotService)
 
 	httpServer := &http.Server{
 		Addr:              ":8080",
@@ -28,7 +29,7 @@ func Run() error {
 	errCh := make(chan error, 2)
 
 	go func() {
-		errCh <- server.ListenAndServeGRPC(":50051", hub, robotState)
+		errCh <- server.ListenAndServeGRPC(":50051", robotService)
 	}()
 
 	go func() {

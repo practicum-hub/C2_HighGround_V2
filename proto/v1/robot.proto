@@ -7,6 +7,8 @@ option go_package = "github.com/antondeulia/c2-platform/backend/gen/v1;v1";
 service RobotService {
     rpc RegisterRobot(RegisterRobotRequest) returns (RegisterRobotResponse);
     rpc SendTelemetry(SendTelemetryRequest) returns (SendTelemetryResponse);
+
+    rpc CommandStream(CommandStreamRequest) returns (stream RobotCommand);
 }
 
 // Registration
@@ -26,6 +28,8 @@ message SendTelemetryRequest {
     int64 timestamp_unix_ms = 2;
     Pose2D pose = 3;
     double battery_percent = 4;
+    GeoPosition geo_position = 5;
+    LidarScan lidar_scan = 6;
 }
 
 message SendTelemetryResponse {
@@ -41,8 +45,53 @@ message Pose2D {
     string frame_id = 4;
 }
 
+message GeoPosition {
+    double latitude = 1;
+    double longitude = 2;
+    double altitude = 3;
+    bool valid = 4;
+}
+
+message LidarScan {
+    string frame_id = 1;
+    double angle_min = 2;
+    double angle_increment = 3;
+    double range_min = 4;
+    double range_max = 5;
+    repeated float ranges = 6;
+    int64 stamp_unix_ms = 7;
+}
+
 enum RegisterRobotStatus {
     UNSPECIFIED = 0;
     SUCCESS = 1;
     FAILED = 2;
+}
+
+// CommandStream
+message CommandStreamRequest {
+    string robot_id = 1;
+}
+
+message RobotCommand {
+    string command_id = 1;
+
+    oneof command {
+        StopCommand stop = 2;
+        VelocityCommand velocity = 3;
+        GoToGeoPoint go_to_geo_point = 4;
+    }
+}
+
+message StopCommand {}
+
+message VelocityCommand {
+    double linear_x = 1;
+    double angular_z = 2;
+}
+
+message GoToGeoPoint {
+    double latitude = 1;
+    double longitude = 2;
+    double altitude = 3;
 }

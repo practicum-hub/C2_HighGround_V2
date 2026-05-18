@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	RobotService_RegisterRobot_FullMethodName = "/c2_highground.v1.RobotService/RegisterRobot"
 	RobotService_SendTelemetry_FullMethodName = "/c2_highground.v1.RobotService/SendTelemetry"
+	RobotService_CommandStream_FullMethodName = "/c2_highground.v1.RobotService/CommandStream"
 )
 
 // RobotServiceClient is the client API for RobotService service.
@@ -29,6 +30,7 @@ const (
 type RobotServiceClient interface {
 	RegisterRobot(ctx context.Context, in *RegisterRobotRequest, opts ...grpc.CallOption) (*RegisterRobotResponse, error)
 	SendTelemetry(ctx context.Context, in *SendTelemetryRequest, opts ...grpc.CallOption) (*SendTelemetryResponse, error)
+	CommandStream(ctx context.Context, in *CommandStreamRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[RobotCommand], error)
 }
 
 type robotServiceClient struct {
@@ -59,12 +61,32 @@ func (c *robotServiceClient) SendTelemetry(ctx context.Context, in *SendTelemetr
 	return out, nil
 }
 
+func (c *robotServiceClient) CommandStream(ctx context.Context, in *CommandStreamRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[RobotCommand], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &RobotService_ServiceDesc.Streams[0], RobotService_CommandStream_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[CommandStreamRequest, RobotCommand]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type RobotService_CommandStreamClient = grpc.ServerStreamingClient[RobotCommand]
+
 // RobotServiceServer is the server API for RobotService service.
 // All implementations must embed UnimplementedRobotServiceServer
 // for forward compatibility.
 type RobotServiceServer interface {
 	RegisterRobot(context.Context, *RegisterRobotRequest) (*RegisterRobotResponse, error)
 	SendTelemetry(context.Context, *SendTelemetryRequest) (*SendTelemetryResponse, error)
+	CommandStream(*CommandStreamRequest, grpc.ServerStreamingServer[RobotCommand]) error
 	mustEmbedUnimplementedRobotServiceServer()
 }
 
@@ -80,6 +102,9 @@ func (UnimplementedRobotServiceServer) RegisterRobot(context.Context, *RegisterR
 }
 func (UnimplementedRobotServiceServer) SendTelemetry(context.Context, *SendTelemetryRequest) (*SendTelemetryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendTelemetry not implemented")
+}
+func (UnimplementedRobotServiceServer) CommandStream(*CommandStreamRequest, grpc.ServerStreamingServer[RobotCommand]) error {
+	return status.Error(codes.Unimplemented, "method CommandStream not implemented")
 }
 func (UnimplementedRobotServiceServer) mustEmbedUnimplementedRobotServiceServer() {}
 func (UnimplementedRobotServiceServer) testEmbeddedByValue()                      {}
@@ -138,6 +163,17 @@ func _RobotService_SendTelemetry_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RobotService_CommandStream_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(CommandStreamRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(RobotServiceServer).CommandStream(m, &grpc.GenericServerStream[CommandStreamRequest, RobotCommand]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type RobotService_CommandStreamServer = grpc.ServerStreamingServer[RobotCommand]
+
 // RobotService_ServiceDesc is the grpc.ServiceDesc for RobotService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -154,6 +190,12 @@ var RobotService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _RobotService_SendTelemetry_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "CommandStream",
+			Handler:       _RobotService_CommandStream_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "v1/robot.proto",
 }

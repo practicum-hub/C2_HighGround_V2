@@ -182,6 +182,8 @@ type SendTelemetryRequest struct {
 	TimestampUnixMs int64                  `protobuf:"varint,2,opt,name=timestamp_unix_ms,json=timestampUnixMs,proto3" json:"timestamp_unix_ms,omitempty"`
 	Pose            *Pose2D                `protobuf:"bytes,3,opt,name=pose,proto3" json:"pose,omitempty"`
 	BatteryPercent  float64                `protobuf:"fixed64,4,opt,name=battery_percent,json=batteryPercent,proto3" json:"battery_percent,omitempty"`
+	GeoPosition     *GeoPosition           `protobuf:"bytes,5,opt,name=geo_position,json=geoPosition,proto3" json:"geo_position,omitempty"`
+	LidarScan       *LidarScan             `protobuf:"bytes,6,opt,name=lidar_scan,json=lidarScan,proto3" json:"lidar_scan,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -242,6 +244,20 @@ func (x *SendTelemetryRequest) GetBatteryPercent() float64 {
 		return x.BatteryPercent
 	}
 	return 0
+}
+
+func (x *SendTelemetryRequest) GetGeoPosition() *GeoPosition {
+	if x != nil {
+		return x.GeoPosition
+	}
+	return nil
+}
+
+func (x *SendTelemetryRequest) GetLidarScan() *LidarScan {
+	if x != nil {
+		return x.LidarScan
+	}
+	return nil
 }
 
 type SendTelemetryResponse struct {
@@ -365,6 +381,465 @@ func (x *Pose2D) GetFrameId() string {
 	return ""
 }
 
+type GeoPosition struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Latitude      float64                `protobuf:"fixed64,1,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude     float64                `protobuf:"fixed64,2,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Altitude      float64                `protobuf:"fixed64,3,opt,name=altitude,proto3" json:"altitude,omitempty"`
+	Valid         bool                   `protobuf:"varint,4,opt,name=valid,proto3" json:"valid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GeoPosition) Reset() {
+	*x = GeoPosition{}
+	mi := &file_v1_robot_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GeoPosition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GeoPosition) ProtoMessage() {}
+
+func (x *GeoPosition) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GeoPosition.ProtoReflect.Descriptor instead.
+func (*GeoPosition) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GeoPosition) GetLatitude() float64 {
+	if x != nil {
+		return x.Latitude
+	}
+	return 0
+}
+
+func (x *GeoPosition) GetLongitude() float64 {
+	if x != nil {
+		return x.Longitude
+	}
+	return 0
+}
+
+func (x *GeoPosition) GetAltitude() float64 {
+	if x != nil {
+		return x.Altitude
+	}
+	return 0
+}
+
+func (x *GeoPosition) GetValid() bool {
+	if x != nil {
+		return x.Valid
+	}
+	return false
+}
+
+type LidarScan struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	FrameId        string                 `protobuf:"bytes,1,opt,name=frame_id,json=frameId,proto3" json:"frame_id,omitempty"`
+	AngleMin       float64                `protobuf:"fixed64,2,opt,name=angle_min,json=angleMin,proto3" json:"angle_min,omitempty"`
+	AngleIncrement float64                `protobuf:"fixed64,3,opt,name=angle_increment,json=angleIncrement,proto3" json:"angle_increment,omitempty"`
+	RangeMin       float64                `protobuf:"fixed64,4,opt,name=range_min,json=rangeMin,proto3" json:"range_min,omitempty"`
+	RangeMax       float64                `protobuf:"fixed64,5,opt,name=range_max,json=rangeMax,proto3" json:"range_max,omitempty"`
+	Ranges         []float32              `protobuf:"fixed32,6,rep,packed,name=ranges,proto3" json:"ranges,omitempty"`
+	StampUnixMs    int64                  `protobuf:"varint,7,opt,name=stamp_unix_ms,json=stampUnixMs,proto3" json:"stamp_unix_ms,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *LidarScan) Reset() {
+	*x = LidarScan{}
+	mi := &file_v1_robot_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LidarScan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LidarScan) ProtoMessage() {}
+
+func (x *LidarScan) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LidarScan.ProtoReflect.Descriptor instead.
+func (*LidarScan) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *LidarScan) GetFrameId() string {
+	if x != nil {
+		return x.FrameId
+	}
+	return ""
+}
+
+func (x *LidarScan) GetAngleMin() float64 {
+	if x != nil {
+		return x.AngleMin
+	}
+	return 0
+}
+
+func (x *LidarScan) GetAngleIncrement() float64 {
+	if x != nil {
+		return x.AngleIncrement
+	}
+	return 0
+}
+
+func (x *LidarScan) GetRangeMin() float64 {
+	if x != nil {
+		return x.RangeMin
+	}
+	return 0
+}
+
+func (x *LidarScan) GetRangeMax() float64 {
+	if x != nil {
+		return x.RangeMax
+	}
+	return 0
+}
+
+func (x *LidarScan) GetRanges() []float32 {
+	if x != nil {
+		return x.Ranges
+	}
+	return nil
+}
+
+func (x *LidarScan) GetStampUnixMs() int64 {
+	if x != nil {
+		return x.StampUnixMs
+	}
+	return 0
+}
+
+// CommandStream
+type CommandStreamRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RobotId       string                 `protobuf:"bytes,1,opt,name=robot_id,json=robotId,proto3" json:"robot_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandStreamRequest) Reset() {
+	*x = CommandStreamRequest{}
+	mi := &file_v1_robot_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandStreamRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandStreamRequest) ProtoMessage() {}
+
+func (x *CommandStreamRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandStreamRequest.ProtoReflect.Descriptor instead.
+func (*CommandStreamRequest) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CommandStreamRequest) GetRobotId() string {
+	if x != nil {
+		return x.RobotId
+	}
+	return ""
+}
+
+type RobotCommand struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	CommandId string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	// Types that are valid to be assigned to Command:
+	//
+	//	*RobotCommand_Stop
+	//	*RobotCommand_Velocity
+	//	*RobotCommand_GoToGeoPoint
+	Command       isRobotCommand_Command `protobuf_oneof:"command"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RobotCommand) Reset() {
+	*x = RobotCommand{}
+	mi := &file_v1_robot_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RobotCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RobotCommand) ProtoMessage() {}
+
+func (x *RobotCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RobotCommand.ProtoReflect.Descriptor instead.
+func (*RobotCommand) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *RobotCommand) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *RobotCommand) GetCommand() isRobotCommand_Command {
+	if x != nil {
+		return x.Command
+	}
+	return nil
+}
+
+func (x *RobotCommand) GetStop() *StopCommand {
+	if x != nil {
+		if x, ok := x.Command.(*RobotCommand_Stop); ok {
+			return x.Stop
+		}
+	}
+	return nil
+}
+
+func (x *RobotCommand) GetVelocity() *VelocityCommand {
+	if x != nil {
+		if x, ok := x.Command.(*RobotCommand_Velocity); ok {
+			return x.Velocity
+		}
+	}
+	return nil
+}
+
+func (x *RobotCommand) GetGoToGeoPoint() *GoToGeoPoint {
+	if x != nil {
+		if x, ok := x.Command.(*RobotCommand_GoToGeoPoint); ok {
+			return x.GoToGeoPoint
+		}
+	}
+	return nil
+}
+
+type isRobotCommand_Command interface {
+	isRobotCommand_Command()
+}
+
+type RobotCommand_Stop struct {
+	Stop *StopCommand `protobuf:"bytes,2,opt,name=stop,proto3,oneof"`
+}
+
+type RobotCommand_Velocity struct {
+	Velocity *VelocityCommand `protobuf:"bytes,3,opt,name=velocity,proto3,oneof"`
+}
+
+type RobotCommand_GoToGeoPoint struct {
+	GoToGeoPoint *GoToGeoPoint `protobuf:"bytes,4,opt,name=go_to_geo_point,json=goToGeoPoint,proto3,oneof"`
+}
+
+func (*RobotCommand_Stop) isRobotCommand_Command() {}
+
+func (*RobotCommand_Velocity) isRobotCommand_Command() {}
+
+func (*RobotCommand_GoToGeoPoint) isRobotCommand_Command() {}
+
+type StopCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StopCommand) Reset() {
+	*x = StopCommand{}
+	mi := &file_v1_robot_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StopCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StopCommand) ProtoMessage() {}
+
+func (x *StopCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StopCommand.ProtoReflect.Descriptor instead.
+func (*StopCommand) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{9}
+}
+
+type VelocityCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LinearX       float64                `protobuf:"fixed64,1,opt,name=linear_x,json=linearX,proto3" json:"linear_x,omitempty"`
+	AngularZ      float64                `protobuf:"fixed64,2,opt,name=angular_z,json=angularZ,proto3" json:"angular_z,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VelocityCommand) Reset() {
+	*x = VelocityCommand{}
+	mi := &file_v1_robot_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VelocityCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VelocityCommand) ProtoMessage() {}
+
+func (x *VelocityCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VelocityCommand.ProtoReflect.Descriptor instead.
+func (*VelocityCommand) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *VelocityCommand) GetLinearX() float64 {
+	if x != nil {
+		return x.LinearX
+	}
+	return 0
+}
+
+func (x *VelocityCommand) GetAngularZ() float64 {
+	if x != nil {
+		return x.AngularZ
+	}
+	return 0
+}
+
+type GoToGeoPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Latitude      float64                `protobuf:"fixed64,1,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude     float64                `protobuf:"fixed64,2,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Altitude      float64                `protobuf:"fixed64,3,opt,name=altitude,proto3" json:"altitude,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GoToGeoPoint) Reset() {
+	*x = GoToGeoPoint{}
+	mi := &file_v1_robot_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GoToGeoPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GoToGeoPoint) ProtoMessage() {}
+
+func (x *GoToGeoPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_robot_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GoToGeoPoint.ProtoReflect.Descriptor instead.
+func (*GoToGeoPoint) Descriptor() ([]byte, []int) {
+	return file_v1_robot_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GoToGeoPoint) GetLatitude() float64 {
+	if x != nil {
+		return x.Latitude
+	}
+	return 0
+}
+
+func (x *GoToGeoPoint) GetLongitude() float64 {
+	if x != nil {
+		return x.Longitude
+	}
+	return 0
+}
+
+func (x *GoToGeoPoint) GetAltitude() float64 {
+	if x != nil {
+		return x.Altitude
+	}
+	return 0
+}
+
 var File_v1_robot_proto protoreflect.FileDescriptor
 
 const file_v1_robot_proto_rawDesc = "" +
@@ -375,12 +850,15 @@ const file_v1_robot_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"p\n" +
 	"\x15RegisterRobotResponse\x12=\n" +
 	"\x06status\x18\x01 \x01(\x0e2%.c2_highground.v1.RegisterRobotStatusR\x06status\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xb4\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xb2\x02\n" +
 	"\x14SendTelemetryRequest\x12\x19\n" +
 	"\brobot_id\x18\x01 \x01(\tR\arobotId\x12*\n" +
 	"\x11timestamp_unix_ms\x18\x02 \x01(\x03R\x0ftimestampUnixMs\x12,\n" +
 	"\x04pose\x18\x03 \x01(\v2\x18.c2_highground.v1.Pose2DR\x04pose\x12'\n" +
-	"\x0fbattery_percent\x18\x04 \x01(\x01R\x0ebatteryPercent\"M\n" +
+	"\x0fbattery_percent\x18\x04 \x01(\x01R\x0ebatteryPercent\x12@\n" +
+	"\fgeo_position\x18\x05 \x01(\v2\x1d.c2_highground.v1.GeoPositionR\vgeoPosition\x12:\n" +
+	"\n" +
+	"lidar_scan\x18\x06 \x01(\v2\x1b.c2_highground.v1.LidarScanR\tlidarScan\"M\n" +
 	"\x15SendTelemetryResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"Q\n" +
@@ -388,15 +866,46 @@ const file_v1_robot_proto_rawDesc = "" +
 	"\x01x\x18\x01 \x01(\x01R\x01x\x12\f\n" +
 	"\x01y\x18\x02 \x01(\x01R\x01y\x12\x10\n" +
 	"\x03yaw\x18\x03 \x01(\x01R\x03yaw\x12\x19\n" +
-	"\bframe_id\x18\x04 \x01(\tR\aframeId*?\n" +
+	"\bframe_id\x18\x04 \x01(\tR\aframeId\"y\n" +
+	"\vGeoPosition\x12\x1a\n" +
+	"\blatitude\x18\x01 \x01(\x01R\blatitude\x12\x1c\n" +
+	"\tlongitude\x18\x02 \x01(\x01R\tlongitude\x12\x1a\n" +
+	"\baltitude\x18\x03 \x01(\x01R\baltitude\x12\x14\n" +
+	"\x05valid\x18\x04 \x01(\bR\x05valid\"\xe2\x01\n" +
+	"\tLidarScan\x12\x19\n" +
+	"\bframe_id\x18\x01 \x01(\tR\aframeId\x12\x1b\n" +
+	"\tangle_min\x18\x02 \x01(\x01R\bangleMin\x12'\n" +
+	"\x0fangle_increment\x18\x03 \x01(\x01R\x0eangleIncrement\x12\x1b\n" +
+	"\trange_min\x18\x04 \x01(\x01R\brangeMin\x12\x1b\n" +
+	"\trange_max\x18\x05 \x01(\x01R\brangeMax\x12\x16\n" +
+	"\x06ranges\x18\x06 \x03(\x02R\x06ranges\x12\"\n" +
+	"\rstamp_unix_ms\x18\a \x01(\x03R\vstampUnixMs\"1\n" +
+	"\x14CommandStreamRequest\x12\x19\n" +
+	"\brobot_id\x18\x01 \x01(\tR\arobotId\"\xf7\x01\n" +
+	"\fRobotCommand\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\x123\n" +
+	"\x04stop\x18\x02 \x01(\v2\x1d.c2_highground.v1.StopCommandH\x00R\x04stop\x12?\n" +
+	"\bvelocity\x18\x03 \x01(\v2!.c2_highground.v1.VelocityCommandH\x00R\bvelocity\x12G\n" +
+	"\x0fgo_to_geo_point\x18\x04 \x01(\v2\x1e.c2_highground.v1.GoToGeoPointH\x00R\fgoToGeoPointB\t\n" +
+	"\acommand\"\r\n" +
+	"\vStopCommand\"I\n" +
+	"\x0fVelocityCommand\x12\x19\n" +
+	"\blinear_x\x18\x01 \x01(\x01R\alinearX\x12\x1b\n" +
+	"\tangular_z\x18\x02 \x01(\x01R\bangularZ\"d\n" +
+	"\fGoToGeoPoint\x12\x1a\n" +
+	"\blatitude\x18\x01 \x01(\x01R\blatitude\x12\x1c\n" +
+	"\tlongitude\x18\x02 \x01(\x01R\tlongitude\x12\x1a\n" +
+	"\baltitude\x18\x03 \x01(\x01R\baltitude*?\n" +
 	"\x13RegisterRobotStatus\x12\x0f\n" +
 	"\vUNSPECIFIED\x10\x00\x12\v\n" +
 	"\aSUCCESS\x10\x01\x12\n" +
 	"\n" +
-	"\x06FAILED\x10\x022\xd2\x01\n" +
+	"\x06FAILED\x10\x022\xad\x02\n" +
 	"\fRobotService\x12`\n" +
 	"\rRegisterRobot\x12&.c2_highground.v1.RegisterRobotRequest\x1a'.c2_highground.v1.RegisterRobotResponse\x12`\n" +
-	"\rSendTelemetry\x12&.c2_highground.v1.SendTelemetryRequest\x1a'.c2_highground.v1.SendTelemetryResponseB6Z4github.com/antondeulia/c2-platform/backend/gen/v1;v1b\x06proto3"
+	"\rSendTelemetry\x12&.c2_highground.v1.SendTelemetryRequest\x1a'.c2_highground.v1.SendTelemetryResponse\x12Y\n" +
+	"\rCommandStream\x12&.c2_highground.v1.CommandStreamRequest\x1a\x1e.c2_highground.v1.RobotCommand0\x01B6Z4github.com/antondeulia/c2-platform/backend/gen/v1;v1b\x06proto3"
 
 var (
 	file_v1_robot_proto_rawDescOnce sync.Once
@@ -411,7 +920,7 @@ func file_v1_robot_proto_rawDescGZIP() []byte {
 }
 
 var file_v1_robot_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_v1_robot_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_v1_robot_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_v1_robot_proto_goTypes = []any{
 	(RegisterRobotStatus)(0),      // 0: c2_highground.v1.RegisterRobotStatus
 	(*RegisterRobotRequest)(nil),  // 1: c2_highground.v1.RegisterRobotRequest
@@ -419,19 +928,33 @@ var file_v1_robot_proto_goTypes = []any{
 	(*SendTelemetryRequest)(nil),  // 3: c2_highground.v1.SendTelemetryRequest
 	(*SendTelemetryResponse)(nil), // 4: c2_highground.v1.SendTelemetryResponse
 	(*Pose2D)(nil),                // 5: c2_highground.v1.Pose2D
+	(*GeoPosition)(nil),           // 6: c2_highground.v1.GeoPosition
+	(*LidarScan)(nil),             // 7: c2_highground.v1.LidarScan
+	(*CommandStreamRequest)(nil),  // 8: c2_highground.v1.CommandStreamRequest
+	(*RobotCommand)(nil),          // 9: c2_highground.v1.RobotCommand
+	(*StopCommand)(nil),           // 10: c2_highground.v1.StopCommand
+	(*VelocityCommand)(nil),       // 11: c2_highground.v1.VelocityCommand
+	(*GoToGeoPoint)(nil),          // 12: c2_highground.v1.GoToGeoPoint
 }
 var file_v1_robot_proto_depIdxs = []int32{
-	0, // 0: c2_highground.v1.RegisterRobotResponse.status:type_name -> c2_highground.v1.RegisterRobotStatus
-	5, // 1: c2_highground.v1.SendTelemetryRequest.pose:type_name -> c2_highground.v1.Pose2D
-	1, // 2: c2_highground.v1.RobotService.RegisterRobot:input_type -> c2_highground.v1.RegisterRobotRequest
-	3, // 3: c2_highground.v1.RobotService.SendTelemetry:input_type -> c2_highground.v1.SendTelemetryRequest
-	2, // 4: c2_highground.v1.RobotService.RegisterRobot:output_type -> c2_highground.v1.RegisterRobotResponse
-	4, // 5: c2_highground.v1.RobotService.SendTelemetry:output_type -> c2_highground.v1.SendTelemetryResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0,  // 0: c2_highground.v1.RegisterRobotResponse.status:type_name -> c2_highground.v1.RegisterRobotStatus
+	5,  // 1: c2_highground.v1.SendTelemetryRequest.pose:type_name -> c2_highground.v1.Pose2D
+	6,  // 2: c2_highground.v1.SendTelemetryRequest.geo_position:type_name -> c2_highground.v1.GeoPosition
+	7,  // 3: c2_highground.v1.SendTelemetryRequest.lidar_scan:type_name -> c2_highground.v1.LidarScan
+	10, // 4: c2_highground.v1.RobotCommand.stop:type_name -> c2_highground.v1.StopCommand
+	11, // 5: c2_highground.v1.RobotCommand.velocity:type_name -> c2_highground.v1.VelocityCommand
+	12, // 6: c2_highground.v1.RobotCommand.go_to_geo_point:type_name -> c2_highground.v1.GoToGeoPoint
+	1,  // 7: c2_highground.v1.RobotService.RegisterRobot:input_type -> c2_highground.v1.RegisterRobotRequest
+	3,  // 8: c2_highground.v1.RobotService.SendTelemetry:input_type -> c2_highground.v1.SendTelemetryRequest
+	8,  // 9: c2_highground.v1.RobotService.CommandStream:input_type -> c2_highground.v1.CommandStreamRequest
+	2,  // 10: c2_highground.v1.RobotService.RegisterRobot:output_type -> c2_highground.v1.RegisterRobotResponse
+	4,  // 11: c2_highground.v1.RobotService.SendTelemetry:output_type -> c2_highground.v1.SendTelemetryResponse
+	9,  // 12: c2_highground.v1.RobotService.CommandStream:output_type -> c2_highground.v1.RobotCommand
+	10, // [10:13] is the sub-list for method output_type
+	7,  // [7:10] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_v1_robot_proto_init() }
@@ -439,13 +962,18 @@ func file_v1_robot_proto_init() {
 	if File_v1_robot_proto != nil {
 		return
 	}
+	file_v1_robot_proto_msgTypes[8].OneofWrappers = []any{
+		(*RobotCommand_Stop)(nil),
+		(*RobotCommand_Velocity)(nil),
+		(*RobotCommand_GoToGeoPoint)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v1_robot_proto_rawDesc), len(file_v1_robot_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
